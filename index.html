@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>AsisTASteam · Coach Thinking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-neutral-950 text-neutral-100 min-h-screen">
+
+  <!-- HEADER -->
+  <header class="border-b border-yellow-500 p-6 text-center">
+    <h1 class="text-3xl font-bold text-yellow-400 tracking-wide">
+      AsisTASteam
+    </h1>
+    <p class="text-sm text-neutral-400 mt-1">
+      Coach Thinking · Player Development NBA Style
+    </p>
+  </header>
+
+  <!-- MAIN -->
+  <main class="max-w-6xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- INPUT -->
+    <section class="bg-neutral-900 p-6 rounded-xl space-y-4">
+      <h2 class="text-xl font-semibold text-yellow-400">Input consciente del coach</h2>
+
+      <input id="etapa" class="input" placeholder="Etapa formativa (Minibasket, Infantil...)" />
+      <input id="edad" class="input" placeholder="Edad" />
+      <input id="nivel" class="input" placeholder="Nivel del grupo / jugador" />
+      <input id="jugadores" class="input" placeholder="Nº jugadores" />
+      <input id="tiempo" class="input" placeholder="Tiempo disponible (min)" />
+
+      <hr class="border-neutral-700">
+
+      <input id="mental" class="input" placeholder="Aspecto mental prioritario (OBLIGATORIO)" />
+      <input id="estado" class="input" placeholder="Estado interno buscado" />
+      <input id="foco" class="input" placeholder="Foco técnico (vehículo, no fin)" />
+
+      <hr class="border-neutral-700">
+
+      <select id="perfil" class="input">
+        <option value="Mixto">Perfil del jugador: Mixto</option>
+        <option value="Creador">Creador</option>
+        <option value="Finalizador">Finalizador</option>
+        <option value="Rol">Jugador de rol</option>
+      </select>
+
+      <select id="dominancia" class="input">
+        <option value="Derecha">Dominancia lateral: Derecha</option>
+        <option value="Izquierda">Dominancia lateral: Izquierda</option>
+        <option value="Mixta">Dominancia lateral: Mixta</option>
+      </select>
+
+      <textarea id="material" class="input h-20" placeholder="Material disponible"></textarea>
+      <textarea id="limitaciones" class="input h-20" placeholder="Limitaciones contextuales"></textarea>
+
+      <button onclick="generarSesion()"
+        class="w-full mt-4 bg-yellow-500 hover:bg-yellow-400 text-black font-semibold py-2 rounded-lg">
+        Generar estructura de sesión
+      </button>
+    </section>
+
+    <!-- OUTPUT -->
+    <section class="bg-neutral-900 p-6 rounded-xl overflow-y-auto">
+      <h2 class="text-xl font-semibold text-yellow-400 mb-4">
+        Coach Thinking View
+      </h2>
+
+      <div id="output" class="space-y-4 text-sm text-neutral-200">
+        <p class="text-neutral-500">
+          Introduce los inputs y genera la estructura.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center text-xs text-neutral-500 py-4">
+    TAS Academy · La IA estructura, el coach decide
+  </footer>
+
+<script>
+function generarSesion() {
+  const mental = document.getElementById("mental").value.trim();
+
+  if (!mental) {
+    alert("Sin intención mental clara, no hay sesión TAS.");
+    return;
+  }
+
+  const output = `
+  <div class="space-y-3">
+
+    <h3 class="text-yellow-400 font-semibold">1. Intención central</h3>
+    <p><strong>Estado interno:</strong> ${document.getElementById("estado").value}</p>
+    <p><strong>Conducta observable:</strong> Decisiones conscientes bajo contexto.</p>
+    <p><strong>Señal clara:</strong> El jugador no pide confirmación constante.</p>
+
+    <h3 class="text-yellow-400 font-semibold">2. Perfil de decisión</h3>
+    <p><strong>Decisión primaria:</strong> Elegir acción según información.</p>
+    <p><strong>Error de exploración permitido:</strong> Decidir tarde o arriesgar.</p>
+    <p><strong>Error NO corregible:</strong> Ejecución imperfecta.</p>
+    <p><strong>Error alarma:</strong> Evitar decidir.</p>
+
+    <h3 class="text-yellow-400 font-semibold">3. Dominancia lateral</h3>
+    <p><strong>Lado dominante:</strong> ${document.getElementById("dominancia").value}</p>
+    <p><strong>Desafío:</strong> Forzar lectura sin bloquear el gesto.</p>
+    <p><strong>Protección:</strong> No penalizar iniciativa.</p>
+
+    <h3 class="text-yellow-400 font-semibold">4. Arquitectura de tareas</h3>
+    <ul class="list-disc ml-4">
+      <li>Objetivo oculto: decidir sin validación externa.</li>
+      <li>Restricción: tiempo o espacio limitado.</li>
+      <li>Variable libre: ritmo y elección.</li>
+      <li>Frustración buscada: error sin feedback inmediato.</li>
+    </ul>
+
+    <h3 class="text-yellow-400 font-semibold">5. Intervención del coach</h3>
+    <p><strong>Tipo:</strong> Cue breve o silencio.</p>
+    <p><strong>NO corregir:</strong> Detalles técnicos.</p>
+    <p><strong>Duración:</strong> &lt; 5 segundos.</p>
+
+    <h3 class="text-yellow-400 font-semibold">6. Frustración controlada</h3>
+    <p>Provocar → sostener → romper si aparece bloqueo.</p>
+
+    <h3 class="text-yellow-400 font-semibold">7. Transferencia a partido</h3>
+    <p>El jugador decide antes de recibir ventaja clara.</p>
+
+    <h3 class="text-yellow-400 font-semibold">8. Validación TAS</h3>
+    <p class="text-neutral-400">
+      Revisa coherencia con etapa, cues y carga cognitiva antes de pista.
+    </p>
+
+  </div>
+  `;
+
+  document.getElementById("output").innerHTML = output;
+}
+</script>
+
+<style>
+.input {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: #0a0a0a;
+  border: 1px solid #404040;
+  color: white;
+}
+</style>
+
+</body>
+</html>
